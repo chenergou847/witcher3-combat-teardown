@@ -9,6 +9,7 @@ import base64
 import html
 import os
 import re
+import shutil
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 MD = os.path.join(BASE, "拆解_巫师3战斗系统.md")
@@ -696,4 +697,5 @@ doc = (
 )
 
 open(OUT, "w", encoding="utf-8").write(doc)
+shutil.copyfile(OUT, os.path.join(BASE, "index.html"))
 print("wrote", OUT, len(doc), "chars")
